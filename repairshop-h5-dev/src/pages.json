@@ -1,0 +1,170 @@
+{
+  "pages": [
+    {
+      "path": "pages/login/login",
+      "style": {
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/login/register",
+      "style": {
+        "navigationBarTitleText": "注册账号",
+        "navigationBarBackgroundColor": "#FFFFFF",
+        "navigationBarTextStyle": "black"
+      }
+    },
+    {
+      "path": "pages/student/home",
+      "style": {
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/master/home",
+      "style": {
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/student/repair",
+      "style": {
+        "navigationBarTitleText": "在线报修",
+        "navigationBarBackgroundColor": "#1677FF",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/student/book",
+      "style": {
+        "navigationBarTitleText": "预约维修",
+        "navigationBarBackgroundColor": "#1677FF",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/student/orders",
+      "style": {
+        "navigationBarTitleText": "我的工单",
+        "navigationBarBackgroundColor": "#1677FF",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/student/emergency",
+      "style": {
+        "navigationBarTitleText": "紧急救援",
+        "navigationBarBackgroundColor": "#1677FF",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/student/stations",
+      "style": {
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/student/review",
+      "style": {
+        "navigationBarTitleText": "服务评价",
+        "navigationBarBackgroundColor": "#1677FF",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/student/order-detail",
+      "style": {
+        "navigationBarTitleText": "工单详情",
+        "navigationBarBackgroundColor": "#1677FF",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/student/profile",
+      "style": {
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/student/feedback",
+      "style": {
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/master/dispatch",
+      "style": {
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/master/parts",
+      "style": {
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/master/add-part",
+      "style": {
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/master/mechanics",
+      "style": {
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/master/add-mechanic",
+      "style": {
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/master/bills",
+      "style": {
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/master/orders",
+      "style": {
+        "navigationBarTitleText": "待处理工单",
+        "navigationBarBackgroundColor": "#1677FF",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/master/order-detail",
+      "style": {
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/master/profile",
+      "style": {
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/master/reviews",
+      "style": {
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/master/settings",
+      "style": {
+        "navigationStyle": "custom"
+      }
+    }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "校园修车铺",
+    "navigationBarBackgroundColor": "#F8F8F8",
+    "backgroundColor": "#F8F8F8"
+  }
+}

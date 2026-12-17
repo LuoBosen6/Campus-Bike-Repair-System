@@ -1,0 +1,30 @@
+# ---- 依赖与构建产物（本机重新生成，不入库） ----
+node_modules/
+dist/
+target/
+build/
+unpackage/
+*.class
+
+# ---- 日志与运行时输出 ----
+logs/
+*.log
+
+# ---- IDE 与编辑器 ----
+.idea/
+.vscode/
+*.iml
+*.swp
+~$*
+
+# ---- 本地临时文件 ----
+out_java*/
+*.tmp
+
+# ---- 操作系统 ----
+.DS_Store
+Thumbs.db
+
+# ---- 本机运行产物与工具缓存（不入库） ----
+.reasonix/
+*.jar

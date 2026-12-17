@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zxtk.system.mapper.SysPhotoManageMapper">
+    
+    <resultMap type="SysPhotoManage" id="SysPhotoManageResult">
+        <result property="photoManageId"    column="photo_manage_id"    />
+        <result property="userId"    column="user_id"    />
+        <result property="photoManageName"    column="photo_manage_name"    />
+        <result property="photoManageTime"    column="photo_manage_time"    />
+        <result property="photoManageAddress"    column="photo_manage_address"    />
+        <result property="photoManageType"    column="photo_manage_type"    />
+        <result property="status"    column="status"    />
+        <result property="delFlag"    column="del_flag"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+    </resultMap>
+
+    <sql id="selectSysPhotoManageVo">
+        select photo_manage_id, user_id, photo_manage_name, photo_manage_time, photo_manage_address, photo_manage_type, status, del_flag, create_by, create_time, update_by, update_time, remark from sys_photo_manage
+    </sql>
+
+    <select id="selectSysPhotoManageList" parameterType="SysPhotoManage" resultMap="SysPhotoManageResult">
+        <include refid="selectSysPhotoManageVo"/>
+        <where>  
+            <if test="userId != null "> and user_id = #{userId}</if>
+            <if test="photoManageName != null  and photoManageName != ''"> and photo_manage_name like concat('%', #{photoManageName}, '%')</if>
+            <if test="photoManageTime != null "> and photo_manage_time = #{photoManageTime}</if>
+            <if test="photoManageAddress != null  and photoManageAddress != ''"> and photo_manage_address = #{photoManageAddress}</if>
+            <if test="photoManageType != null  and photoManageType != ''"> and photo_manage_type = #{photoManageType}</if>
+            <if test="status != null  and status != ''"> and status = #{status}</if>
+        </where>
+    </select>
+    
+    <select id="selectSysPhotoManageByPhotoManageId" parameterType="Long" resultMap="SysPhotoManageResult">
+        <include refid="selectSysPhotoManageVo"/>
+        where photo_manage_id = #{photoManageId}
+    </select>
+
+    <insert id="insertSysPhotoManage" parameterType="SysPhotoManage" useGeneratedKeys="true" keyProperty="photoManageId">
+        insert into sys_photo_manage
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="userId != null">user_id,</if>
+            <if test="photoManageName != null and photoManageName != ''">photo_manage_name,</if>
+            <if test="photoManageTime != null">photo_manage_time,</if>
+            <if test="photoManageAddress != null and photoManageAddress != ''">photo_manage_address,</if>
+            <if test="photoManageType != null">photo_manage_type,</if>
+            <if test="status != null">status,</if>
+            <if test="delFlag != null">del_flag,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="userId != null">#{userId},</if>
+            <if test="photoManageName != null and photoManageName != ''">#{photoManageName},</if>
+            <if test="photoManageTime != null">#{photoManageTime},</if>
+            <if test="photoManageAddress != null and photoManageAddress != ''">#{photoManageAddress},</if>
+            <if test="photoManageType != null">#{photoManageType},</if>
+            <if test="status != null">#{status},</if>
+            <if test="delFlag != null">#{delFlag},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateSysPhotoManage" parameterType="SysPhotoManage">
+        update sys_photo_manage
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="photoManageName != null and photoManageName != ''">photo_manage_name = #{photoManageName},</if>
+            <if test="photoManageTime != null">photo_manage_time = #{photoManageTime},</if>
+            <if test="photoManageAddress != null and photoManageAddress != ''">photo_manage_address = #{photoManageAddress},</if>
+            <if test="photoManageType != null">photo_manage_type = #{photoManageType},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="delFlag != null">del_flag = #{delFlag},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where photo_manage_id = #{photoManageId}
+    </update>
+
+    <delete id="deleteSysPhotoManageByPhotoManageId" parameterType="Long">
+        delete from sys_photo_manage where photo_manage_id = #{photoManageId}
+    </delete>
+
+    <delete id="deleteSysPhotoManageByPhotoManageIds" parameterType="String">
+        delete from sys_photo_manage where photo_manage_id in 
+        <foreach item="photoManageId" collection="array" open="(" separator="," close=")">
+            #{photoManageId}
+        </foreach>
+    </delete>
+</mapper>

@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zxtk.system.mapper.ZxtkStationMapper">
+
+    <resultMap type="ZxtkStation" id="ZxtkStationResult">
+        <result property="id"                  column="id"                   />
+        <result property="stationName"         column="station_name"         />
+        <result property="status"              column="status"               />
+        <result property="location"            column="location"             />
+        <result property="lng"                 column="lng"                  />
+        <result property="lat"                 column="lat"                  />
+        <result property="openTime"   column="open_time"  />
+        <result property="closeTime"     column="close_time"    />
+        <result property="dutyPhone"           column="duty_phone"           />
+        <result property="createTime"          column="create_time"          />
+        <result property="updateTime"          column="update_time"          />
+        <result property="isDelete"            column="is_delete"            />
+    </resultMap>
+
+    <sql id="selectZxtkStationVo">
+        select id, station_name, status, location, lng, lat, open_time, close_time,
+               duty_phone,  create_time, update_time, is_delete
+        from zxtk_station
+    </sql>
+
+    <select id="selectZxtkStationList" parameterType="ZxtkStation" resultMap="ZxtkStationResult">
+        <include refid="selectZxtkStationVo"/>
+        <where>
+            is_delete = 0
+            <if test="stationName != null and stationName != ''">
+                and station_name like concat('%', #{stationName}, '%')
+            </if>
+            <if test="status != null and status != ''">
+                and status = #{status}
+            </if>
+            <if test="location != null and location != ''">
+                and location like concat('%', #{location}, '%')
+            </if>
+            <if test="dutyPhone != null and dutyPhone != ''">
+                and duty_phone = #{dutyPhone}
+            </if>
+        </where>
+         order by create_time desc
+    </select>
+
+    <select id="selectZxtkStationById" parameterType="Long" resultMap="ZxtkStationResult">
+        <include refid="selectZxtkStationVo"/>
+        where id = #{id} and is_delete = 0
+    </select>
+
+    <insert id="insertZxtkStation" parameterType="ZxtkStation" useGeneratedKeys="true" keyProperty="id">
+        insert into zxtk_station
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="stationName != null and stationName != ''">station_name,</if>
+            <if test="status != null and status != ''">status,</if>
+            <if test="location != null and location != ''">location,</if>
+            <if test="lng != null">lng,</if>
+            <if test="lat != null">lat,</if>
+            <if test="openTime != null">open_time,</if>
+            <if test="closeTime != null">close_time,</if>
+            <if test="dutyPhone != null and dutyPhone != ''">duty_phone,</if>
+            create_time,
+            is_delete
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="stationName != null and stationName != ''">#{stationName},</if>
+            <if test="status != null and status != ''">#{status},</if>
+            <if test="location != null and location != ''">#{location},</if>
+            <if test="lng != null">#{lng},</if>
+            <if test="lat != null">#{lat},</if>
+            <if test="openTime != null">#{openTime},</if>
+            <if test="closeTime != null">#{closeTime},</if>
+            <if test="dutyPhone != null and dutyPhone != ''">#{dutyPhone},</if>
+            sysdate(),
+            0
+        </trim>
+    </insert>
+
+    <update id="updateZxtkStation" parameterType="ZxtkStation">
+        update zxtk_station
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="stationName != null and stationName != ''">station_name = #{stationName},</if>
+            <if test="status != null and status != ''">status = #{status},</if>
+            <if test="location != null">location = #{location},</if>
+            <if test="lng != null">lng = #{lng},</if>
+            <if test="lat != null">lat = #{lat},</if>
+            <if test="openTime != null">open_time = #{openTime},</if>
+            <if test="closeTime != null">close_time = #{closeTime},</if>
+            <if test="dutyPhone != null">duty_phone = #{dutyPhone},</if>
+            update_time = sysdate()
+        </trim>
+        where id = #{id} and is_delete = 0
+    </update>
+
+    <delete id="deleteZxtkStationById" parameterType="Long">
+        update zxtk_station set is_delete = 1, update_time = sysdate() where id = #{id}
+    </delete>
+
+    <delete id="deleteZxtkStationByIds" parameterType="Long">
+        update zxtk_station set is_delete = 1, update_time = sysdate() where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+</mapper>

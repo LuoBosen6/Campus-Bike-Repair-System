@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zxtk.system.mapper.ZxtkReviewMapper">
+    <resultMap id="ReviewResult" type="ZxtkReview">
+        <id property="reviewId" column="review_id"/><result property="workOrderId" column="work_order_id"/>
+        <result property="userId" column="user_id"/><result property="repairmanId" column="repairman_id"/>
+        <result property="rating" column="rating"/><result property="tags" column="tags"/><result property="content" column="content"/>
+        <result property="createTime" column="create_time"/><result property="isDelete" column="is_delete"/>
+        <result property="userName" column="user_name"/><result property="masterName" column="master_name"/><result property="workOrderNo" column="work_order_no"/>
+    </resultMap>
+    <sql id="baseSelect">select v.review_id,v.work_order_id,v.user_id,v.repairman_id,v.rating,v.tags,v.content,v.create_time,v.is_delete,u.name user_name,r.name master_name,o.work_order_no from zxtk_review v left join zxtk_users u on u.id=v.user_id left join zxtk_repairman r on r.id=v.repairman_id left join zxtk_work_order o on o.id=v.work_order_id</sql>
+    <select id="selectById" parameterType="Long" resultMap="ReviewResult"><include refid="baseSelect"/> where v.review_id=#{reviewId} and v.is_delete=0</select>
+    <select id="selectByWorkOrderId" parameterType="Long" resultMap="ReviewResult"><include refid="baseSelect"/> where v.work_order_id=#{workOrderId} and v.is_delete=0 limit 1</select>
+    <select id="selectList" parameterType="ZxtkReview" resultMap="ReviewResult"><include refid="baseSelect"/><where>v.is_delete=0<if test="repairmanId != null"> and v.repairman_id=#{repairmanId}</if><if test="userId != null"> and v.user_id=#{userId}</if><if test="workOrderId != null"> and v.work_order_id=#{workOrderId}</if></where> order by v.create_time desc</select>
+    <insert id="insert" parameterType="ZxtkReview" useGeneratedKeys="true" keyProperty="reviewId">insert into zxtk_review(work_order_id,user_id,repairman_id,rating,tags,content,create_time,is_delete) values(#{workOrderId},#{userId},#{repairmanId},#{rating},#{tags},#{content},sysdate(),0)</insert>
+    <update id="deleteById" parameterType="Long">update zxtk_review set is_delete=1 where review_id=#{reviewId} and is_delete=0</update>
+</mapper>

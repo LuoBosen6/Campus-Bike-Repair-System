@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zxtk.system.mapper.ZxtkWorkOrderMapper">
+    <resultMap id="WorkOrderResult" type="ZxtkWorkOrder">
+        <id property="id" column="id"/>
+        <result property="workOrderNo" column="work_order_no"/>
+        <result property="repairOrder" column="order_status"/>
+        <result property="type" column="type"/>
+        <result property="img" column="img"/>
+        <result property="location" column="location"/>
+        <result property="lng" column="lng"/>
+        <result property="lat" column="lat"/>
+        <result property="appointmentDate" column="appointment_date"/>
+        <result property="appointmentStartTime" column="appointment_start_time"/>
+        <result property="appointmentEndTime" column="appointment_end_time"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+        <result property="isDelete" column="is_delete"/>
+        <result property="stationId" column="station_id"/>
+        <result property="faultType" column="fault_type"/>
+        <result property="description" column="description"/>
+        <result property="title" column="title"/>
+        <result property="userId" column="user_id"/>
+        <result property="repairmanId" column="repairman_id"/>
+        <result property="locationDetail" column="location_detail"/>
+        <result property="repairNote" column="repair_note"/>
+        <result property="totalAmount" column="amount"/>
+        <result property="completedTime" column="completed_time"/>
+        <result property="userName" column="user_name"/>
+        <result property="userPhone" column="user_phone"/>
+        <result property="repairmanName" column="repairman_name"/>
+        <result property="repairmanPhone" column="repairman_phone"/>
+        <result property="stationName" column="station_name"/>
+    </resultMap>
+
+    <resultMap id="WorkOrderLogResult" type="ZxtkWorkOrderLog">
+        <id property="id" column="id"/>
+        <result property="workOrderId" column="work_order_id"/>
+        <result property="workOrderNo" column="work_order_no"/>
+        <result property="fromStatus" column="from_status"/>
+        <result property="toStatus" column="to_status"/>
+        <result property="action" column="action"/>
+        <result property="operationType" column="operation_type"/>
+        <result property="operationId" column="operation_id"/>
+        <result property="remark" column="remark"/>
+        <result property="createTime" column="create_time"/>
+    </resultMap>
+
+    <sql id="baseSelect">
+        select o.id, o.work_order_no, o.order_status, o.type, o.img, o.location, o.lng, o.lat,
+               o.appointment_date, o.appointment_start_time, o.appointment_end_time,
+               o.create_time, o.update_time, o.is_delete, o.station_id, o.fault_type,
+               o.description, o.title, o.user_id, o.repairman_id, o.location_detail,
+               o.repair_note, o.amount, o.completed_time,
+               u.name as user_name, u.phone as user_phone,
+               r.name as repairman_name, r.phone as repairman_phone,
+               s.station_name
+        from zxtk_work_order o
+        left join zxtk_users u on u.id = o.user_id
+        left join zxtk_repairman r on r.id = o.repairman_id
+        left join zxtk_station s on s.id = o.station_id
+    </sql>
+
+    <select id="selectById" parameterType="Long" resultMap="WorkOrderResult">
+        <include refid="baseSelect"/>
+        where o.id = #{id} and o.is_delete = 0
+    </select>
+
+    <select id="selectList" parameterType="ZxtkWorkOrder" resultMap="WorkOrderResult">
+        <include refid="baseSelect"/>
+        <where>
+            o.is_delete = 0
+            <if test="id != null">and o.id = #{id}</if>
+            <if test="workOrderNo != null and workOrderNo != ''">and o.work_order_no like concat('%', #{workOrderNo}, '%')</if>
+            <if test="repairOrder != null and repairOrder != ''">and o.order_status = #{repairOrder}</if>
+            <if test="type != null and type != ''">and o.type = #{type}</if>
+            <if test="userId != null">and o.user_id = #{userId}</if>
+            <if test="repairmanId != null">and o.repairman_id = #{repairmanId}</if>
+            <if test="stationId != null">and o.station_id = #{stationId}</if>
+            <if test="faultType != null and faultType != ''">and o.fault_type = #{faultType}</if>
+            <if test="title != null and title != ''">and (o.title like concat('%', #{title}, '%') or o.description like concat('%', #{title}, '%'))</if>
+            <if test="params != null and params.startTime != null and params.startTime != ''">and o.create_time &gt;= #{params.startTime}</if>
+            <if test="params != null and params.endTime != null and params.endTime != ''">and o.create_time &lt; date_add(#{params.endTime}, interval 1 day)</if>
+        </where>
+        order by o.create_time desc
+    </select>
+
+    <insert id="insert" parameterType="ZxtkWorkOrder" useGeneratedKeys="true" keyProperty="id">
+        insert into zxtk_work_order
+        (work_order_no, order_status, type, img, location, lng, lat, appointment_date,
+         appointment_start_time, appointment_end_time, create_time, update_time, is_delete,
+         station_id, fault_type, description, title, user_id, repairman_id, location_detail,
+         repair_note, amount, completed_time)
+        values
+        (#{workOrderNo}, #{repairOrder}, #{type}, #{img}, #{location}, #{lng}, #{lat}, #{appointmentDate},
+         #{appointmentStartTime}, #{appointmentEndTime}, sysdate(), sysdate(), 0,
+         #{stationId}, #{faultType}, #{description}, #{title}, #{userId}, #{repairmanId}, #{locationDetail},
+         #{repairNote}, #{totalAmount}, #{completedTime})
+    </insert>
+
+    <update id="update" parameterType="ZxtkWorkOrder">
+        update zxtk_work_order
+        <set>
+            <if test="repairOrder != null and repairOrder != ''">order_status = #{repairOrder},</if>
+            <if test="type != null and type != ''">type = #{type},</if>
+            <if test="img != null">img = #{img},</if>
+            <if test="location != null">location = #{location},</if>
+            <if test="lng != null">lng = #{lng},</if>
+            <if test="lat != null">lat = #{lat},</if>
+            <if test="appointmentDate != null">appointment_date = #{appointmentDate},</if>
+            <if test="appointmentStartTime != null">appointment_start_time = #{appointmentStartTime},</if>
+            <if test="appointmentEndTime != null">appointment_end_time = #{appointmentEndTime},</if>
+            <if test="stationId != null">station_id = #{stationId},</if>
+            <if test="faultType != null and faultType != ''">fault_type = #{faultType},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="title != null">title = #{title},</if>
+            <if test="repairmanId != null">repairman_id = #{repairmanId},</if>
+            <if test="locationDetail != null">location_detail = #{locationDetail},</if>
+            <if test="repairNote != null">repair_note = #{repairNote},</if>
+            <if test="totalAmount != null">amount = #{totalAmount},</if>
+            <if test="completedTime != null">completed_time = #{completedTime},</if>
+            update_time = sysdate()
+        </set>
+        where id = #{id} and is_delete = 0
+    </update>
+
+    <update id="updateStatus">
+        update zxtk_work_order
+        <set>
+            order_status = #{targetStatus},
+            <if test="repairmanId != null">repairman_id = #{repairmanId},</if>
+            <if test="repairNote != null">repair_note = #{repairNote},</if>
+            <if test="totalAmount != null">amount = #{totalAmount},</if>
+            <if test="completed">completed_time = sysdate(),</if>
+            update_time = sysdate()
+        </set>
+        where id = #{id} and order_status = #{expectedStatus} and is_delete = 0
+    </update>
+
+    <update id="softDelete" parameterType="Long">
+        update zxtk_work_order set is_delete = 1, update_time = sysdate() where id = #{id} and is_delete = 0
+    </update>
+
+    <insert id="insertLog" parameterType="ZxtkWorkOrderLog" useGeneratedKeys="true" keyProperty="id">
+        insert into zxtk_work_order_log
+        (work_order_id, work_order_no, from_status, to_status, action, operation_type, operation_id, remark, create_time)
+        values (#{workOrderId}, #{workOrderNo}, #{fromStatus}, #{toStatus}, #{action}, #{operationType}, #{operationId}, #{remark}, sysdate())
+    </insert>
+
+    <select id="selectLogsByOrderNo" parameterType="String" resultMap="WorkOrderLogResult">
+        select id, work_order_id, work_order_no, from_status, to_status, action, operation_type, operation_id, remark, create_time
+        from zxtk_work_order_log where work_order_no = #{workOrderNo} order by create_time desc, id desc
+    </select>
+
+    <select id="selectRevenueList" parameterType="map" resultType="map">
+        select o.id as revenueId, concat('SR', o.work_order_no) as id,
+               coalesce(o.completed_time, o.update_time) as time,
+               case when o.type = '3' then '救援费' else '维修工时费' end as type,
+               o.work_order_no as orderId, coalesce(r.name, '未分配') as repairer,
+               coalesce(o.amount, 0) as amount, '已入账' as status,
+               o.repair_note as detail
+        from zxtk_work_order o
+        left join zxtk_repairman r on r.id = o.repairman_id
+        where o.is_delete = 0 and o.order_status = '4'
+        <if test="type != null and type != '' and type != '所有收益类型'">and (case when o.type = '3' then '救援费' else '维修工时费' end) = #{type}</if>
+        <if test="startDate != null and startDate != ''">and coalesce(o.completed_time, o.update_time) &gt;= #{startDate}</if>
+        <if test="endDate != null and endDate != ''">and coalesce(o.completed_time, o.update_time) &lt; date_add(#{endDate}, interval 1 day)</if>
+        <if test="repairmanId != null and repairmanId != ''">and o.repairman_id = #{repairmanId}</if>
+        order by coalesce(o.completed_time, o.update_time) desc
+    </select>
+
+    <!-- 师傅账单统计：SQL 端聚合全部记录，避免 H5 端只取前 100 条导致收入少算（H-03） -->
+    <select id="selectRevenueSummary" parameterType="map" resultType="map">
+        select coalesce(sum(coalesce(o.amount, 0)), 0) as monthIncome,
+               coalesce(sum(case when date(coalesce(o.completed_time, o.update_time)) = curdate()
+                                 then coalesce(o.amount, 0) else 0 end), 0) as todayIncome,
+               count(case when date(coalesce(o.completed_time, o.update_time)) = curdate()
+                          then 1 end) as todayCount
+        from zxtk_work_order o
+        where o.is_delete = 0 and o.order_status = '4'
+        <if test="startDate != null and startDate != ''">and coalesce(o.completed_time, o.update_time) &gt;= #{startDate}</if>
+        <if test="endDate != null and endDate != ''">and coalesce(o.completed_time, o.update_time) &lt; date_add(#{endDate}, interval 1 day)</if>
+        <if test="repairmanId != null and repairmanId != ''">and o.repairman_id = #{repairmanId}</if>
+    </select>
+
+    <select id="selectDashboardStats" resultType="map">
+        select count(case when date(create_time) = curdate() then 1 end) as todayOrders,
+               count(case when date(create_time) = curdate() and type = '3' then 1 end) as todayRescue,
+               count(case when order_status = '0' then 1 end) as pendingOrders,
+               coalesce(sum(case when order_status = '4' and date_format(coalesce(completed_time, update_time), '%Y-%m') = date_format(curdate(), '%Y-%m') then amount else 0 end), 0) as monthRevenue
+        from zxtk_work_order where is_delete = 0
+    </select>
+
+    <select id="selectDailyTrend" resultType="map">
+        select date_format(d.day_value, '%m-%d') as day,
+               coalesce(sum(case when o.type in ('1','2') then 1 else 0 end), 0) as normal,
+               coalesce(sum(case when o.type = '3' then 1 else 0 end), 0) as rescue
+        from (
+            select curdate() - interval 6 day day_value union all select curdate() - interval 5 day union all
+            select curdate() - interval 4 day union all select curdate() - interval 3 day union all
+            select curdate() - interval 2 day union all select curdate() - interval 1 day union all select curdate()
+        ) d left join zxtk_work_order o on date(o.create_time) = d.day_value and o.is_delete = 0
+        group by d.day_value order by d.day_value
+    </select>
+
+    <select id="selectFaultDistribution" resultType="map">
+        select case fault_type when '1' then '电池问题' when '2' then '轮胎问题' when '3' then '电机故障'
+               when '4' then '刹车失灵' when '5' then '车灯问题' else '其他问题' end as name,
+               count(*) as value
+        from zxtk_work_order where is_delete = 0 group by fault_type order by value desc
+    </select>
+
+    <select id="selectStationDistribution" resultType="map">
+        select coalesce(s.station_name, '未指定站点') as name, count(*) as value
+        from zxtk_work_order o left join zxtk_station s on s.id = o.station_id
+        where o.is_delete = 0 group by o.station_id, s.station_name order by value desc
+    </select>
+
+    <select id="selectRepairmanRanking" resultType="map">
+        select r.id, r.name, coalesce(s.station_name, '未分配站点') as station, count(o.id) as orders
+        from zxtk_repairman r
+        left join zxtk_station s on s.id = r.station_id
+        left join zxtk_work_order o on o.repairman_id = r.id and o.is_delete = 0 and o.order_status = '4'
+        where r.is_delete = 0 group by r.id, r.name, s.station_name order by orders desc limit 5
+    </select>
+</mapper>

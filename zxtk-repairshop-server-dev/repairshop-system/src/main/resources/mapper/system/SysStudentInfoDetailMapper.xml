@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zxtk.system.mapper.SysStudentInfoDetailMapper">
+    
+    <resultMap type="SysStudentInfoDetail" id="SysStudentInfoDetailResult">
+        <result property="studentInfoDetailId"    column="student_info_detail_id"    />
+        <result property="teacherId"    column="teacher_id"    />
+        <result property="teacherName"    column="teacher_name"    />
+        <result property="teacherAgentId"    column="teacher_agent_id"    />
+        <result property="teacherAgentName"    column="teacher_agent_name"    />
+        <result property="area"    column="area"    />
+        <result property="years"    column="years"    />
+        <result property="studentName"    column="student_name"    />
+        <result property="studentCode"    column="student_code"    />
+        <result property="studentIdCardNo"    column="student_id_card_no"    />
+        <result property="studentSchool"    column="student_school"    />
+        <result property="level"    column="level"    />
+        <result property="major"    column="major"    />
+        <result property="infoType"    column="info_type"    />
+        <result property="email"    column="email"    />
+        <result property="phonenumber"    column="phonenumber"    />
+        <result property="sex"    column="sex"    />
+        <result property="status"    column="status"    />
+        <result property="source"    column="source"    />
+        <result property="delFlag"    column="del_flag"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+    </resultMap>
+
+    <sql id="selectSysStudentInfoDetailVo">
+        select student_info_detail_id, teacher_id, teacher_name, teacher_agent_id, teacher_agent_name, area, years, student_name, student_code, student_id_card_no, student_school, level, major, info_type, email, phonenumber, sex, status, source, del_flag, create_by, create_time, update_by, update_time, remark from sys_student_info_detail
+    </sql>
+
+    <select id="selectSysStudentInfoDetailList" parameterType="SysStudentInfoDetail" resultMap="SysStudentInfoDetailResult">
+        <include refid="selectSysStudentInfoDetailVo"/>
+        <where>  
+            <if test="teacherId != null "> and teacher_id = #{teacherId}</if>
+            <if test="teacherName != null  and teacherName != ''"> and teacher_name like concat('%', #{teacherName}, '%')</if>
+            <if test="teacherAgentId != null "> and teacher_agent_id = #{teacherAgentId}</if>
+            <if test="teacherAgentName != null  and teacherAgentName != ''"> and teacher_agent_name like concat('%', #{teacherAgentName}, '%')</if>
+            <if test="area != null  and area != ''"> and area = #{area}</if>
+            <if test="years != null  and years != ''"> and years = #{years}</if>
+            <if test="studentName != null  and studentName != ''"> and student_name like concat('%', #{studentName}, '%')</if>
+            <if test="studentCode != null  and studentCode != ''"> and student_code = #{studentCode}</if>
+            <if test="studentIdCardNo != null  and studentIdCardNo != ''"> and student_id_card_no = #{studentIdCardNo}</if>
+            <if test="studentSchool != null  and studentSchool != ''"> and student_school = #{studentSchool}</if>
+            <if test="level != null  and level != ''"> and level = #{level}</if>
+            <if test="major != null  and major != ''"> and major = #{major}</if>
+            <if test="infoType != null  and infoType != ''"> and info_type = #{infoType}</if>
+            <if test="email != null  and email != ''"> and email = #{email}</if>
+            <if test="phonenumber != null  and phonenumber != ''"> and phonenumber = #{phonenumber}</if>
+            <if test="sex != null  and sex != ''"> and sex = #{sex}</if>
+            <if test="status != null  and status != ''"> and status = #{status}</if>
+            <if test="source != null  and source != ''"> and source = #{source}</if>
+        </where>
+    </select>
+    
+    <select id="selectSysStudentInfoDetailByStudentInfoDetailId" parameterType="Long" resultMap="SysStudentInfoDetailResult">
+        <include refid="selectSysStudentInfoDetailVo"/>
+        where student_info_detail_id = #{studentInfoDetailId}
+    </select>
+
+    <insert id="insertSysStudentInfoDetail" parameterType="SysStudentInfoDetail" useGeneratedKeys="true" keyProperty="studentInfoDetailId">
+        insert into sys_student_info_detail
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="teacherId != null">teacher_id,</if>
+            <if test="teacherName != null and teacherName != ''">teacher_name,</if>
+            <if test="teacherAgentId != null">teacher_agent_id,</if>
+            <if test="teacherAgentName != null">teacher_agent_name,</if>
+            <if test="area != null and area != ''">area,</if>
+            <if test="years != null and years != ''">years,</if>
+            <if test="studentName != null and studentName != ''">student_name,</if>
+            <if test="studentCode != null and studentCode != ''">student_code,</if>
+            <if test="studentIdCardNo != null and studentIdCardNo != ''">student_id_card_no,</if>
+            <if test="studentSchool != null and studentSchool != ''">student_school,</if>
+            <if test="level != null and level != ''">level,</if>
+            <if test="major != null and major != ''">major,</if>
+            <if test="infoType != null">info_type,</if>
+            <if test="email != null">email,</if>
+            <if test="phonenumber != null">phonenumber,</if>
+            <if test="sex != null">sex,</if>
+            <if test="status != null">status,</if>
+            <if test="source != null">source,</if>
+            <if test="delFlag != null">del_flag,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="teacherId != null">#{teacherId},</if>
+            <if test="teacherName != null and teacherName != ''">#{teacherName},</if>
+            <if test="teacherAgentId != null">#{teacherAgentId},</if>
+            <if test="teacherAgentName != null">#{teacherAgentName},</if>
+            <if test="area != null and area != ''">#{area},</if>
+            <if test="years != null and years != ''">#{years},</if>
+            <if test="studentName != null and studentName != ''">#{studentName},</if>
+            <if test="studentCode != null and studentCode != ''">#{studentCode},</if>
+            <if test="studentIdCardNo != null and studentIdCardNo != ''">#{studentIdCardNo},</if>
+            <if test="studentSchool != null and studentSchool != ''">#{studentSchool},</if>
+            <if test="level != null and level != ''">#{level},</if>
+            <if test="major != null and major != ''">#{major},</if>
+            <if test="infoType != null">#{infoType},</if>
+            <if test="email != null">#{email},</if>
+            <if test="phonenumber != null">#{phonenumber},</if>
+            <if test="sex != null">#{sex},</if>
+            <if test="status != null">#{status},</if>
+            <if test="source != null">#{source},</if>
+            <if test="delFlag != null">#{delFlag},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateSysStudentInfoDetail" parameterType="SysStudentInfoDetail">
+        update sys_student_info_detail
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="teacherId != null">teacher_id = #{teacherId},</if>
+            <if test="teacherName != null and teacherName != ''">teacher_name = #{teacherName},</if>
+            <if test="teacherAgentId != null">teacher_agent_id = #{teacherAgentId},</if>
+            <if test="teacherAgentName != null">teacher_agent_name = #{teacherAgentName},</if>
+            <if test="area != null and area != ''">area = #{area},</if>
+            <if test="years != null and years != ''">years = #{years},</if>
+            <if test="studentName != null and studentName != ''">student_name = #{studentName},</if>
+            <if test="studentCode != null and studentCode != ''">student_code = #{studentCode},</if>
+            <if test="studentIdCardNo != null and studentIdCardNo != ''">student_id_card_no = #{studentIdCardNo},</if>
+            <if test="studentSchool != null and studentSchool != ''">student_school = #{studentSchool},</if>
+            <if test="level != null and level != ''">level = #{level},</if>
+            <if test="major != null and major != ''">major = #{major},</if>
+            <if test="infoType != null">info_type = #{infoType},</if>
+            <if test="email != null">email = #{email},</if>
+            <if test="phonenumber != null">phonenumber = #{phonenumber},</if>
+            <if test="sex != null">sex = #{sex},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="source != null">source = #{source},</if>
+            <if test="delFlag != null">del_flag = #{delFlag},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where student_info_detail_id = #{studentInfoDetailId}
+    </update>
+
+    <delete id="deleteSysStudentInfoDetailByStudentInfoDetailId" parameterType="Long">
+        delete from sys_student_info_detail where student_info_detail_id = #{studentInfoDetailId}
+    </delete>
+
+    <delete id="deleteSysStudentInfoDetailByStudentInfoDetailIds" parameterType="String">
+        delete from sys_student_info_detail where student_info_detail_id in 
+        <foreach item="studentInfoDetailId" collection="array" open="(" separator="," close=")">
+            #{studentInfoDetailId}
+        </foreach>
+    </delete>
+</mapper>

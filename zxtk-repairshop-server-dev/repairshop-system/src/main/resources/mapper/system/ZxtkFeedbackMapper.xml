@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zxtk.system.mapper.ZxtkFeedbackMapper">
+    <resultMap type="com.zxtk.system.domain.ZxtkFeedback" id="ZxtkFeedbackResult">
+        <result column="id" property="id"/>
+        <result column="title" property="title"/>
+        <result column="type" property="type"/>
+        <result column="content" property="content"/>
+        <result column="img" property="img"/>
+        <result column="phone" property="phone"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="is_delete" property="isDelete"/>
+        <result column="status" property="status"/>
+        <result column="user_id" property="userId"/>
+        <result column="user_type" property="userType"/>
+        <!-- 关联出来的统一字段：用户名、手机号 -->
+        <result column="user_name" property="name"/>
+    </resultMap>
+    <sql id="baseSelect">
+        f.id,f.title,f.type,f.content,f.img,f.phone,f.create_time,f.update_time,f.is_delete,f.status,f.user_id,f.user_type
+    </sql>
+
+    <select id="selectAll" resultMap="ZxtkFeedbackResult" parameterType="com.zxtk.system.domain.ZxtkFeedback">
+        SELECT
+        <include refid="baseSelect"/>,
+        CASE f.user_type
+        WHEN 1 THEN u.name
+        WHEN 2 THEN r.name
+        END AS user_name
+        from zxtk_feedback f
+        left join zxtk_users u on f.user_type=1 and f.user_id = u.id
+        left join zxtk_repairman r on f.user_type=2 and f.user_id = r.id
+        <where>
+            f.is_delete = 0
+            <if test="id != null">and f.id = #{id}</if>
+            <if test="title != null and title != ''">and f.title like concat('%', #{title}, '%')</if>
+            <if test="type != null and type != ''">and f.type = #{type}</if>
+            <if test="status != null and status != ''">and f.status = #{status}</if>
+            <if test="userId != null">and f.user_id = #{userId}</if>
+            <if test="userType != null and userType != ''">and f.user_type = #{userType}</if>
+        </where>
+        order by f.create_time desc
+    </select>
+
+
+    <insert id="insert" parameterType="com.zxtk.system.domain.ZxtkFeedback" useGeneratedKeys="true" keyProperty="id">
+        insert into zxtk_feedback
+        <trim prefix="(" suffixOverrides="," suffix=")">
+            <if test="title != null and title !=''">title, </if>
+            <if test="type != null">type,</if>
+            <if test="content !=null and content != ''">content,</if>
+            <if test="img != null and img != ''">img,</if>
+            <if test="phone !=null and phone != ''">phone,</if>
+            <if test="status != null"> status,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="userType != null">user_type,</if>
+            create_time,
+            update_time,
+            is_delete,
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="title != null and title != ''">#{title},</if>
+            <if test="type != null">#{type},</if>
+            <if test="content != null and content != ''">#{content},</if>
+            <if test="img != null and img != ''">#{img},</if>
+            <if test="phone != null and phone != ''">#{phone},</if>
+            <if test="status != null">#{status},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="userType != null">#{userType},</if>
+            sysdate(),
+            sysdate(),
+            0
+        </trim>
+    </insert>
+
+</mapper>

@@ -1,0 +1,63 @@
+package com.zxtk.system.mapper;
+
+import java.util.List;
+import com.zxtk.system.domain.SysPersonNotice;
+
+/**
+ * 个人通知公告Mapper接口
+ * 
+ * @author liuyong
+ * @date 2026-01-13
+ */
+public interface SysPersonNoticeMapper 
+{
+    /**
+     * 查询个人通知公告
+     * 
+     * @param personNoticeId 个人通知公告主键
+     * @return 个人通知公告
+     */
+    public SysPersonNotice selectSysPersonNoticeByPersonNoticeId(Integer personNoticeId);
+
+    /**
+     * 查询个人通知公告列表
+     * 
+     * @param sysPersonNotice 个人通知公告
+     * @return 个人通知公告集合
+     */
+    public List<SysPersonNotice> selectSysPersonNoticeList(SysPersonNotice sysPersonNotice);
+
+    /**
+     * 新增个人通知公告
+     * 
+     * @param sysPersonNotice 个人通知公告
+     * @return 结果
+     */
+    public int insertSysPersonNotice(SysPersonNotice sysPersonNotice);
+
+    /**
+     * 修改个人通知公告
+     * 
+     * @param sysPersonNotice 个人通知公告
+     * @return 结果
+     */
+    public int updateSysPersonNotice(SysPersonNotice sysPersonNotice);
+
+    /**
+     * 删除个人通知公告
+     * 
+     * @param personNoticeId 个人通知公告主键
+     * @return 结果
+     */
+    public int deleteSysPersonNoticeByPersonNoticeId(Integer personNoticeId);
+
+    /**
+     * 批量删除个人通知公告
+     * 
+     * @param personNoticeIds 需要删除的数据主键集合
+     * @return 结果
+     */
+    public int deleteSysPersonNoticeByPersonNoticeIds(Integer[] personNoticeIds);
+
+    Long totalByUserId(SysPersonNotice sysPersonNotice);
+}

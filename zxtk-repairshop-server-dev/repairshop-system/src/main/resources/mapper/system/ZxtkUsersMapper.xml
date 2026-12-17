@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zxtk.system.mapper.ZxtkUsersMapper">
+    <resultMap type="ZxtkUsers" id="ZxtkUsersResult">
+        <result property="id" column="id"/>
+        <result property="name" column="name"/>
+        <result property="code" column="code"/>
+        <result property="phone" column="phone"/>
+        <result property="status" column="status"/>
+        <result property="account" column="account"/>
+        <result property="createTime" column="create_time"/>
+
+        <result property="updateTime" column="update_time"/>
+        <result property="isDelete" column="is_delete"/>
+    </resultMap>
+    <sql id="selectVo" >
+        select id, name, phone, status, account, create_time, update_time, is_delete
+        from zxtk_users
+    </sql>
+<!--    <select id="selectLis"></select>-->
+
+    <insert id="insert" parameterType="com.zxtk.system.domain.ZxtkUsers" useGeneratedKeys="true" keyProperty="id">
+        insert into zxtk_users
+        <trim prefix="(" suffix=")" suffixOverrides="," >
+            name,
+            code,
+            phone,
+            status,
+            account,
+            create_time,
+            update_time,
+            is_delete
+
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            #{name},
+            #{code},
+            #{phone},
+            #{status},
+            #{account},
+            sysdate(),
+            sysdate(),
+            0
+        </trim>
+
+    </insert>
+    <select id="selectAll" parameterType="ZxtkUsers" resultMap="ZxtkUsersResult">
+        <include refid="selectVo"/>
+        <where>
+            is_delete = 0
+            <if test="name!=null and name != ''">
+                and name like concat('%',#{name},'%')
+            </if>
+            <if test="phone != null and phone != ''">
+                and phone like concat('%', #{phone}, '%')
+            </if>
+            <if test="account != null and account != ''">
+                and account like concat('%', #{account}, '%')
+            </if>
+            <if test="status != null and status != ''">
+                and status = #{status}
+            </if>
+        </where>
+        order by create_time desc
+
+    </select>
+    <update id="updateUser" parameterType="ZxtkUsers" >
+        update from ZxtkUsers
+        <set>
+            status =
+        </set>
+
+    </update>
+
+    <select id="selectByPhone" parameterType="String" resultMap="ZxtkUsersResult">
+        <include refid="selectVo" />
+            where phone = #{phone} and is_delete = 0
+    </select>
+    <select id="selectById" parameterType="Long" resultMap="ZxtkUsersResult">
+        <include refid="selectVo" />
+        where id = #{id} and is_delete = 0
+    </select>
+</mapper>

@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zxtk.system.mapper.SysPhotoMapper">
+    
+    <resultMap type="SysPhoto" id="SysPhotoResult">
+        <result property="photoId"    column="photo_id"    />
+        <result property="photoManageId"    column="photo_manage_id"    />
+        <result property="photoName"    column="photo_name"    />
+        <result property="photoTime"    column="photo_time"    />
+        <result property="photoUrl"    column="photo_url"    />
+        <result property="photoType"    column="photo_type"    />
+        <result property="status"    column="status"    />
+        <result property="delFlag"    column="del_flag"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+    </resultMap>
+
+    <sql id="selectSysPhotoVo">
+        select photo_id, photo_manage_id, photo_name, photo_time, photo_url, photo_type, status, del_flag, create_by, create_time, update_by, update_time, remark from sys_photo
+    </sql>
+
+    <select id="selectSysPhotoList" parameterType="SysPhoto" resultMap="SysPhotoResult">
+        <include refid="selectSysPhotoVo"/>
+        <where>  
+            <if test="photoManageId != null "> and photo_manage_id = #{photoManageId}</if>
+            <if test="photoName != null  and photoName != ''"> and photo_name like concat('%', #{photoName}, '%')</if>
+            <if test="photoTime != null "> and photo_time = #{photoTime}</if>
+            <if test="photoUrl != null  and photoUrl != ''"> and photo_url = #{photoUrl}</if>
+            <if test="photoType != null  and photoType != ''"> and photo_type = #{photoType}</if>
+            <if test="status != null  and status != ''"> and status = #{status}</if>
+        </where>
+    </select>
+    
+    <select id="selectSysPhotoByPhotoId" parameterType="Long" resultMap="SysPhotoResult">
+        <include refid="selectSysPhotoVo"/>
+        where photo_id = #{photoId}
+    </select>
+
+    <insert id="insertSysPhoto" parameterType="SysPhoto" useGeneratedKeys="true" keyProperty="photoId">
+        insert into sys_photo
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="photoManageId != null">photo_manage_id,</if>
+            <if test="photoName != null and photoName != ''">photo_name,</if>
+            <if test="photoTime != null">photo_time,</if>
+            <if test="photoUrl != null and photoUrl != ''">photo_url,</if>
+            <if test="photoType != null">photo_type,</if>
+            <if test="status != null">status,</if>
+            <if test="delFlag != null">del_flag,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="photoManageId != null">#{photoManageId},</if>
+            <if test="photoName != null and photoName != ''">#{photoName},</if>
+            <if test="photoTime != null">#{photoTime},</if>
+            <if test="photoUrl != null and photoUrl != ''">#{photoUrl},</if>
+            <if test="photoType != null">#{photoType},</if>
+            <if test="status != null">#{status},</if>
+            <if test="delFlag != null">#{delFlag},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateSysPhoto" parameterType="SysPhoto">
+        update sys_photo
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="photoManageId != null">photo_manage_id = #{photoManageId},</if>
+            <if test="photoName != null and photoName != ''">photo_name = #{photoName},</if>
+            <if test="photoTime != null">photo_time = #{photoTime},</if>
+            <if test="photoUrl != null and photoUrl != ''">photo_url = #{photoUrl},</if>
+            <if test="photoType != null">photo_type = #{photoType},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="delFlag != null">del_flag = #{delFlag},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where photo_id = #{photoId}
+    </update>
+
+    <delete id="deleteSysPhotoByPhotoId" parameterType="Long">
+        delete from sys_photo where photo_id = #{photoId}
+    </delete>
+
+    <delete id="deleteSysPhotoByPhotoIds" parameterType="String">
+        delete from sys_photo where photo_id in 
+        <foreach item="photoId" collection="array" open="(" separator="," close=")">
+            #{photoId}
+        </foreach>
+    </delete>
+
+    <select id="countByPhotoManageId" parameterType="Long" resultType="Long">
+        select count(1) from sys_photo where photo_manage_id = #{photoManageId} and del_flag = '0'
+    </select>
+
+    <select id="urlByPhotoManageId" parameterType="Long" resultMap="SysPhotoResult">
+        <include refid="selectSysPhotoVo"/>
+        where photo_manage_id = #{photoManageId} limit 1
+    </select>
+
+    <select id="ListByPhotoManageId" parameterType="Long" resultMap="SysPhotoResult">
+        <include refid="selectSysPhotoVo"/>
+        where photo_manage_id = #{photoManageId}  order by create_time desc  limit 5
+    </select>
+
+
+</mapper>

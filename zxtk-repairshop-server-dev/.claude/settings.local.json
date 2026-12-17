@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mvn -pl repairshop-admin org.apache.maven.plugins:maven-war-plugin:3.5.1:help -q)",
+      "Bash(mvn -pl repairshop-admin org.apache.maven.plugins:maven-war-plugin:3.5.1:help)",
+      "Bash(netstat -ano)",
+      "Bash(tasklist *)",
+      "Bash(wmic process *)"
+    ]
+  }
+}

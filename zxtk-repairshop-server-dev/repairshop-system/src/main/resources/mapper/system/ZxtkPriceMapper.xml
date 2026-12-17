@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  服务项目 / 配件 / 救援费规则（表 zxtk_price）的 SQL 映射。
+
+  三类数据共用一张表，用 type 区分：0 服务定价、1 配件、2 救援费规则。
+  该表是软删除表：查询一律带 is_delete=0，删除接口只把 is_delete 置 1。
+
+  对应接口 com.zxtk.system.mapper.ZxtkPriceMapper，业务校验见 ZxtkPriceServiceImpl。
+-->
+<mapper namespace="com.zxtk.system.mapper.ZxtkPriceMapper">
+    <!--
+      结果映射：type 用的是别名，对应 com.zxtk.system.domain.ZxtkPrice。
+      别名由 application.yml 的 mybatis.typeAliasesPackage=com.zxtk.**.domain 注册；
+      若 IDE 插件（如 MyBatisX）提示该 type 无法解析，改成全限定类名即可，不影响运行。
+    -->
+    <resultMap id="PriceResult" type="ZxtkPrice">
+        <id property="priceId" column="price_id"/><!-- 主键 -->
+        <result property="type" column="type"/><!-- 0 服务、1 配件、2 救援费规则 -->
+        <result property="partName" column="part_name"/>
+        <result property="partCategory" column="part_category"/>
+        <result property="price" column="price"/>
+        <result property="unit" column="unit"/>
+        <result property="stock" column="stock"/>
+        <result property="costPrice" column="cost_price"/><!-- 进价，仅管理端使用 -->
+        <result property="warningThreshold" column="warning_threshold"/><!-- 库存预警阈值 -->
+        <result property="status" column="status"/><!-- 0 上架/生效、1 下架/未启用 -->
+        <result property="remark" column="remark"/><!-- 备注，字段继承自 BaseEntity -->
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+        <result property="isDelete" column="is_delete"/><!-- 0 未删除、1 已删除 -->
+    </resultMap>
+
+    <!-- 公共查询列，供下列语句复用 -->
+    <sql id="columns">price_id, type, part_name, part_category, price, unit, stock, cost_price, warning_threshold, status, remark, create_time, update_time, is_delete</sql>
+
+    <!-- 按主键查询单条，只返回未删除记录 -->
+    <select id="selectById" parameterType="Long" resultMap="PriceResult">select <include refid="columns"/> from zxtk_price where price_id=#{priceId} and is_delete=0</select>
+
+    <!-- 条件查询：type 精确匹配、part_name 模糊匹配、part_category 与 status 精确匹配，
+         各条件均可选；按创建时间倒序，时间相同再按主键倒序，保证分页顺序稳定 -->
+    <select id="selectList" parameterType="ZxtkPrice" resultMap="PriceResult">
+        select <include refid="columns"/> from zxtk_price
+        <where>
+            is_delete=0
+            <if test="type != null and type != ''">and type=#{type}</if>
+            <if test="partName != null and partName != ''">and part_name like concat('%',#{partName},'%')</if>
+            <if test="partCategory != null and partCategory != ''">and part_category=#{partCategory}</if>
+            <if test="status != null and status != ''">and status=#{status}</if>
+        </where>
+        order by create_time desc, price_id desc
+    </select>
+
+    <!-- 新增：自增主键回填到实体的 priceId；库存为空按 0 处理；
+         创建、更新时间取数据库当前时间；is_delete 固定写 0 -->
+    <insert id="insert" parameterType="ZxtkPrice" useGeneratedKeys="true" keyProperty="priceId">
+        insert into zxtk_price(type,part_name,part_category,price,unit,stock,cost_price,warning_threshold,status,remark,create_time,update_time,is_delete)
+        values(#{type},#{partName},#{partCategory},#{price},#{unit},coalesce(#{stock},0),#{costPrice},#{warningThreshold},#{status},#{remark},sysdate(),sysdate(),0)
+    </insert>
+
+    <!-- 动态更新：只有非 null 的字段参与更新，未传的字段保持库里原值；type 额外要求非空串；
+         update_time 每次强制刷新；已软删除的记录不参与更新 -->
+    <update id="update" parameterType="ZxtkPrice">
+        update zxtk_price <set>
+            <if test="type != null and type != ''">type=#{type},</if><if test="partName != null">part_name=#{partName},</if>
+            <if test="partCategory != null">part_category=#{partCategory},</if><if test="price != null">price=#{price},</if>
+            <if test="unit != null">unit=#{unit},</if><if test="stock != null">stock=#{stock},</if>
+            <if test="costPrice != null">cost_price=#{costPrice},</if><if test="warningThreshold != null">warning_threshold=#{warningThreshold},</if>
+            <if test="status != null">status=#{status},</if><if test="remark != null">remark=#{remark},</if>update_time=sysdate()
+        </set> where price_id=#{priceId} and is_delete=0
+    </update>
+
+    <!-- 批量逻辑删除：把 is_delete 置 1，记录仍保留在表中；入参为 Long[]，foreach 用默认的 array 集合名 -->
+    <update id="deleteByIds" parameterType="Long">update zxtk_price set is_delete=1,update_time=sysdate() where price_id in <foreach collection="array" item="id" open="(" separator="," close=")">#{id}</foreach></update>
+</mapper>

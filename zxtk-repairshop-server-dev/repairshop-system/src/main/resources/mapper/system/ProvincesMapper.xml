@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zxtk.system.mapper.ProvincesMapper">
+    
+    <resultMap type="Provinces" id="ProvincesResult">
+        <result property="id"    column="id"    />
+        <result property="type"    column="type"    />
+        <result property="extId"    column="ext_id"    />
+        <result property="extName"    column="ext_name"    />
+        <result property="parentId"    column="parent_id"    />
+        <result property="pinyin"    column="pinyin"    />
+        <result property="pinyinPrefix"    column="pinyin_prefix"    />
+        <result property="remark"    column="remark"    />
+        <result property="name"    column="name"    />
+    </resultMap>
+
+    <sql id="selectProvincesVo">
+        select id, type, ext_id, ext_name, parent_id, pinyin, pinyin_prefix, remark, name from provinces
+    </sql>
+
+    <select id="selectProvincesList" parameterType="Provinces" resultMap="ProvincesResult">
+        <include refid="selectProvincesVo"/>
+        <where>  
+            <if test="type != null "> and type = #{type}</if>
+            <if test="extId != null  and extId != ''"> and ext_id = #{extId}</if>
+            <if test="extName != null  and extName != ''"> and ext_name like concat('%', #{extName}, '%')</if>
+            <if test="parentId != null "> and parent_id = #{parentId}</if>
+            <if test="pinyin != null  and pinyin != ''"> and pinyin = #{pinyin}</if>
+            <if test="pinyinPrefix != null  and pinyinPrefix != ''"> and pinyin_prefix = #{pinyinPrefix}</if>
+            <if test="name != null  and name != ''"> and name like concat('%', #{name}, '%')</if>
+        </where>
+    </select>
+    
+    <select id="selectProvincesById" parameterType="Long" resultMap="ProvincesResult">
+        <include refid="selectProvincesVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertProvinces" parameterType="Provinces" useGeneratedKeys="true" keyProperty="id">
+        insert into provinces
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="type != null">type,</if>
+            <if test="extId != null">ext_id,</if>
+            <if test="extName != null">ext_name,</if>
+            <if test="parentId != null">parent_id,</if>
+            <if test="pinyin != null">pinyin,</if>
+            <if test="pinyinPrefix != null">pinyin_prefix,</if>
+            <if test="remark != null">remark,</if>
+            <if test="name != null">name,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="type != null">#{type},</if>
+            <if test="extId != null">#{extId},</if>
+            <if test="extName != null">#{extName},</if>
+            <if test="parentId != null">#{parentId},</if>
+            <if test="pinyin != null">#{pinyin},</if>
+            <if test="pinyinPrefix != null">#{pinyinPrefix},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="name != null">#{name},</if>
+         </trim>
+    </insert>
+
+    <update id="updateProvinces" parameterType="Provinces">
+        update provinces
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="type != null">type = #{type},</if>
+            <if test="extId != null">ext_id = #{extId},</if>
+            <if test="extName != null">ext_name = #{extName},</if>
+            <if test="parentId != null">parent_id = #{parentId},</if>
+            <if test="pinyin != null">pinyin = #{pinyin},</if>
+            <if test="pinyinPrefix != null">pinyin_prefix = #{pinyinPrefix},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="name != null">name = #{name},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteProvincesById" parameterType="Long">
+        delete from provinces where id = #{id}
+    </delete>
+
+    <delete id="deleteProvincesByIds" parameterType="String">
+        delete from provinces where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

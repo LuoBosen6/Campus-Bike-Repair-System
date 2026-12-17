@@ -1,0 +1,345 @@
+// ============================================================
+// Arco Design 风格皮肤
+// 来源：Figma《Arco Design Pro 2.0 设计资源》节点 276-53790
+// 用法：给 <html> 或 <body> 加 class `arco-theme`（见 themeManager.setSkin）
+//
+// 设计原则：
+// 1. 只覆盖 theme.less 已定义的 CSS 变量契约，不另起一套 CSS，
+//    这样 ant-design-vue 组件能直接吃到，不与现有主题机制打架。
+// 2. 这是一套「亮色皮肤」。与 .dark-theme 互斥，故用 :not(.dark-theme) 限定，
+//    避免和暗色主题变量互相打架。
+// 3. 主色（--*-primary-color*）会被 themeManager 运行时以内联 style 注入，
+//    内联样式优先级高于 class，因此这里用 !important 顶掉。中性色无需 !important。
+// ============================================================
+
+// --- Arco 原始 design token（保留语义命名，供业务直接引用） ---
+:root {
+  --arco-primary-6: #165dff; // 主色/常规
+  --arco-primary-1: #e8f3ff; // 主色/浅色、白底悬浮
+  --arco-primary-5: #4080ff; // hover
+  --arco-primary-7: #0e42d2; // active
+
+  --arco-success-6: #00b42a; // 成功
+  --arco-warning-6: #ff7d00; // 警告（Arco 标准橙，Figma 节点里未单列）
+  --arco-danger-6: #f53f3f; // 危险/错误
+
+  --arco-text-1: #1d2129; // 标题
+  --arco-text-2: #4e5969; // 正文
+  --arco-text-3: #86909c; // 次要 / 占位
+  --arco-text-4: #c9cdd4; // 禁用
+
+  --arco-fill-1: #f7f8fa; // 浅填充
+  --arco-fill-2: #f2f3f5; // 中填充 / 表头
+  --arco-form-fill-1: #ffffff; // 中填充 / 表头
+  --arco-fill-3: #e5e6eb; // 深填充
+  --arco-line-2: #e5e6eb; // 边框线
+  --arco-line-3: #c9cdd4; // 强调边框
+
+  --arco-radius: 0px; // Arco 默认小圆角（比 ant 更扁平）
+  --arco-radius-md: 0px;
+  
+}
+
+// --- 皮肤映射：覆盖现有变量契约 ---
+:root.arco-theme:not(.dark-theme),
+body.arco-theme:not(.dark-theme) {
+  // === 主色（内联样式注入，需 !important 顶掉）===
+  --ant-primary-color: var(--arco-primary-6) !important;
+  --ant-primary-color-hover: var(--arco-primary-5) !important;
+  --ant-primary-color-active: var(--arco-primary-7) !important;
+  --ant-primary-1: var(--arco-primary-1) !important;
+  --primary-color: var(--arco-primary-6) !important;
+  --primary-color-hover: var(--arco-primary-5) !important;
+  --primary-color-active: var(--arco-primary-7) !important;
+  --primary-1: var(--arco-primary-1) !important;
+
+  // === 背景层次 ===
+  --bg-color: var(--arco-fill-2); // 页面底（浅灰）
+  --component-background: #fff; // 卡片 / 容器
+  --sidebar-background: #fff;
+  --drawer-bg: #fff;
+  --modal-bg: #fff;
+  --dropdown-bg: #fff;
+  --input-bg: #fff;
+  --list-bg: #fff;
+  --card-bg: #fff;
+  --table-header-bg: var(--arco-fill-2);
+
+  // === 交互态 ===
+  --hover-bg: var(--arco-fill-1);
+  --active-bg: var(--arco-fill-2);
+  --selected-bg: var(--arco-primary-1);
+
+  // === 文字（实色，非透明黑，这是 Arco 与 Ant 的关键差异）===
+  --text-primary: var(--arco-text-1);
+  --text-secondary: var(--arco-text-2);
+  --text-tertiary: var(--arco-text-3);
+  --text-disabled: var(--arco-text-4);
+  --text-color: var(--text-primary);
+  --text-color-secondary: var(--text-secondary);
+
+  // === 边框 ===
+  --border-color: var(--arco-line-2);
+  --border-color-base: var(--arco-line-2);
+  --border-color-split: var(--arco-fill-2);
+  --drawer-border: var(--arco-line-2);
+  --modal-border: var(--arco-line-2);
+  --divider-color: var(--arco-line-2);
+
+  // === 菜单 ===
+  --menu-bg: #fff;
+  --menu-bg-light: #fff;
+  --menu-item-color: var(--text-primary);
+  --menu-item-color-light: var(--text-primary);
+  --menu-item-hover-color: var(--arco-primary-6);
+  --menu-item-active-color: var(--arco-primary-6);
+  --menu-item-active-bg: var(--arco-primary-1);
+  --menu-item-active-bg-light: var(--arco-primary-1);
+
+  // === 按钮 ===
+  --btn-primary-bg: var(--arco-primary-6);
+  --btn-primary-color: #fff;
+  --btn-hover-bg: var(--arco-primary-5);
+  --btn-active-bg: var(--arco-primary-7);
+
+  // === 语义色（成功/警告/危险）===
+  --success-color: var(--arco-success-6);
+  --warning-color: var(--arco-warning-6);
+  --error-color: var(--arco-danger-6);
+  --danger-color: var(--arco-danger-6);
+}
+
+// --- 扁平圆角：Arco 视觉比 ant 更方正（仅在皮肤启用时生效，不污染默认主题）---
+:root.arco-theme .ant-btn,
+body.arco-theme .ant-btn {
+  border-radius: var(--arco-radius-md);
+}
+:root.arco-theme .ant-table,
+body.arco-theme .ant-table,
+:root.arco-theme .ant-card,
+body.arco-theme .ant-card,
+:root.arco-theme .ant-input,
+body.arco-theme .ant-input,
+:root.arco-theme .ant-input-affix-wrapper,
+body.arco-theme .ant-input-affix-wrapper,
+:root.arco-theme .ant-select-selector,
+body.arco-theme .ant-select-selector,
+:root.arco-theme .ant-picker,
+body.arco-theme .ant-picker {
+  border-radius: var(--arco-radius-md);
+}
+
+// --- 字体：Arco 中文用 PingFang SC，正文 14/22 ---
+:root.arco-theme,
+body.arco-theme {
+  font-family: 'PingFang SC', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    'Microsoft YaHei', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+// ============================================================
+// Arco 组件级签名：token 表达不了、但最影响"像不像"的形态
+// antd token 只能调色，这些结构性差异用 .arco-theme 作用域 CSS 补。
+// ============================================================
+
+// --- 输入框/选择器：Arco 默认「灰底无边框」，focus 才变白+蓝边 ---
+// 这是 Arco 最强的视觉签名，antd 默认是「白底灰边框」，不改则整体味道不对。
+body.arco-theme {
+  .ant-input,
+  .ant-input-affix-wrapper,
+  .ant-input-number,
+  .ant-input-number-affix-wrapper,
+  .ant-select:not(.ant-select-customize-input) .ant-select-selector,
+  .ant-picker {
+    background-color: var(--arco-form-fill-1);
+    border-color: #d0d3d6;
+    box-shadow: none;
+    transition: background-color 0.2s, border-color 0.2s;
+
+    &:hover {
+      // background-color: var(--arco-fill-3);
+      // border-color: transparent;
+    }
+  }
+
+  // focus / 激活：变白底 + Arco 蓝边
+  .ant-input:focus,
+  .ant-input-focused,
+  .ant-input-affix-wrapper:focus,
+  .ant-input-affix-wrapper-focused,
+  .ant-input-number-focused,
+  .ant-input-number:focus,
+  .ant-select-focused:not(.ant-select-disabled) .ant-select-selector,
+  .ant-picker-focused {
+    background-color: #fff !important;
+    border-color: var(--arco-primary-6) !important;
+    box-shadow: none !important;
+  }
+
+  // 清除按钮：默认隐藏，悬停/聚焦才显示；Input 禁止套用绝对定位
+  .ant-select-clear,
+  .ant-picker-clear {
+    background: transparent !important;
+    background-color: transparent !important;
+    overflow: visible !important;
+    top: 50% !important;
+    margin-top: 0 !important;
+    transform: translateY(-50%) !important;
+    opacity: 0 !important;
+    pointer-events: none;
+  }
+
+  .ant-select:hover .ant-select-clear,
+  .ant-select-focused .ant-select-clear,
+  .ant-picker:hover .ant-picker-clear,
+  .ant-picker-focused .ant-picker-clear {
+    opacity: 1 !important;
+    pointer-events: auto;
+  }
+
+  .ant-select:hover:has(.ant-select-clear) .ant-select-arrow,
+  .ant-select-focused:has(.ant-select-clear) .ant-select-arrow,
+  .ant-picker:hover:has(.ant-picker-clear) .ant-picker-suffix,
+  .ant-picker-focused:has(.ant-picker-clear) .ant-picker-suffix {
+    opacity: 0 !important;
+  }
+
+  .ant-input-clear-icon,
+  .ant-input-affix-wrapper .ant-input-clear-icon {
+    background: transparent !important;
+    background-color: transparent !important;
+    position: static !important;
+    top: auto !important;
+    margin: 0 !important;
+    transform: none !important;
+    opacity: 0 !important;
+    pointer-events: none;
+  }
+
+  .ant-input-affix-wrapper:hover .ant-input-clear-icon,
+  .ant-input-affix-wrapper-focused .ant-input-clear-icon {
+    opacity: 1 !important;
+    pointer-events: auto;
+  }
+
+  .ant-input-affix-wrapper .ant-input-suffix {
+    display: inline-flex !important;
+    align-items: center !important;
+  }
+
+  .ant-select,
+  .ant-picker {
+    overflow: visible !important;
+  }
+
+  // 文本域同款
+  textarea.ant-input {
+    background-color: var(--arco-fill-2);
+    border-color: transparent;
+    &:focus {
+      background-color: #fff !important;
+      border-color: var(--arco-primary-6) !important;
+    }
+  }
+}
+
+// --- 次级按钮：Arco 是浅灰填充、无边框 ---
+body.arco-theme {
+  .ant-btn-default:not(:disabled) {
+    background-color: var(--arco-fill-2);
+    border-color: transparent;
+    color: var(--arco-text-1);
+    &:hover {
+      background-color: var(--arco-fill-3);
+      border-color: transparent;
+      color: var(--arco-text-1);
+    }
+  }
+}
+
+// --- 表格表头：Arco 灰底、文字加重 ---
+body.arco-theme {
+  .ant-table-thead > tr > th {
+    background-color: var(--arco-fill-2) !important;
+    color: var(--arco-text-1);
+    font-weight: 500;
+    border-bottom: 1px solid var(--arco-line-2);
+  }
+}
+
+// --- 内容卡片：Arco 是「白卡 + 无边框」，靠灰底页面衬出层次 ---
+body.arco-theme {
+  .ant-card {
+    border: none;
+    box-shadow: none;
+  }
+}
+
+// --- 菜单选中项：Arco 签名 = 浅蓝底 + 蓝字 + 左侧蓝条 ---
+body.arco-theme {
+  .ant-menu-light {
+    .ant-menu-item-selected {
+      background-color: var(--arco-primary-1);
+      color: var(--arco-primary-6);
+      font-weight: 500;
+
+      &::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        height: 16px;
+        width: 3px;
+        border-radius: 0 2px 2px 0;
+        background: var(--arco-primary-6);
+      }
+    }
+
+    .ant-menu-item:hover,
+    .ant-menu-submenu-title:hover {
+      color: var(--arco-primary-6);
+    }
+  }
+}
+
+// ============================================================
+// 页面级：审批列表页 —— 对齐 Arco「列表页」间距节奏
+// （灰底 + 白卡浮起 + 16px gutter / 16px 卡间距）
+// 仅在 arco 皮肤下生效，且只作用于这一页，不影响其它页面与默认主题。
+// 关键：box-sizing:border-box 让 padding 吃进 100% 高度，不撑出滚动条。
+// ============================================================
+body.arco-theme {
+  .approval-list {
+    background: var(--bg-color); // 灰底（gutter 颜色）
+    // padding: 16px;
+    box-sizing: border-box;
+    // gap: 16px; // header 卡与 body 卡之间的间距
+  }
+
+  // header / body 各自成为浮起的白卡
+  .approval-list .approval-header {
+    background: var(--component-background);
+    // border-bottom: none; // 不再需要分隔线，靠卡片间距区分
+    // border-radius: var(--arco-radius-md);
+    // padding: 0px 16px; // tab 行高已撑高度，左右 16
+  }
+
+  .approval-list .approval-body {
+    background: var(--component-background);
+    border-radius: var(--arco-radius-md);
+    overflow: hidden; // 让圆角裁切左侧分类栏的 border-right
+  }
+
+  // 分类栏与表格之间用 Arco 边框线
+  .approval-list .category-panel {
+    border-right: 1px solid var(--arco-line-2);
+  }
+
+  // 操作列文字色对齐 Arco 语义色（原为 ant 绿/红）
+  .approval-list .op-pass {
+    color: var(--arco-success-6);
+  }
+  .approval-list .op-reject {
+    color: var(--arco-danger-6);
+  }
+}
